@@ -1,0 +1,388 @@
+{
+ "rooms": [
+  {
+   "no": "01",
+   "slug": "medical-sculpture",
+   "en": "Medical Sculpture",
+   "ko": "메디컬 스컬프처",
+   "info": "개인전 1회 · CUBE SPACE · 2007",
+   "year": "2007",
+   "cover": "img/s1_02.jpg",
+   "works": [
+    {
+     "img": "img/s1_01.jpg",
+     "title": "생각의 지배",
+     "year": "2006",
+     "size": "227×227×8cm",
+     "material": "석고, M.D.F, 투명폴리"
+    },
+    {
+     "img": "img/s1_02.jpg",
+     "title": "자아의 진실",
+     "year": "2005",
+     "size": "31×29×54cm",
+     "material": "F.R.P, 나무"
+    },
+    {
+     "img": "img/s1_03.jpg",
+     "title": "벗겨진 상반신",
+     "year": "2006",
+     "size": "56×76.5cm",
+     "material": "소묘, Arches, Digital Ink-jet Print"
+    },
+    {
+     "img": "img/s1_04.jpg",
+     "title": "You and Me",
+     "year": "2006",
+     "size": "266×100cm",
+     "material": "Arches, Digital Ink-jet Print"
+    },
+    {
+     "img": "img/s1_05.jpg",
+     "title": "자아의 진실 II",
+     "year": "2006",
+     "size": "30×40×55cm",
+     "material": "석고, 스텐"
+    },
+    {
+     "img": "img/s1_06.jpg",
+     "title": "그 무언가가 무엇인지 잘 모른다 하더라도",
+     "year": "2006",
+     "size": "56×76.5cm",
+     "material": "Arches, Digital Ink-jet Print"
+    },
+    {
+     "img": "img/s1_07.jpg",
+     "title": "파괴(破壞)",
+     "year": "2006",
+     "size": "56×76.5cm",
+     "material": "Arches, Digital Ink-jet Print"
+    },
+    {
+     "img": "img/s1_08.jpg",
+     "title": "캡슐 속의 자아",
+     "year": "2006",
+     "size": "100×53×5cm",
+     "material": "아크릴, 유리병, 파라핀, 철사, 클립, 유토"
+    },
+    {
+     "img": "img/s1_09.jpg",
+     "title": "나비가 되어",
+     "year": "2006",
+     "size": "56×76.5cm",
+     "material": "Arches, Digital Ink-jet Print"
+    },
+    {
+     "img": "img/s1_10.jpg",
+     "title": "Memory",
+     "year": "2007",
+     "size": "11.5×14×12.5cm",
+     "material": "석고, 투명폴리"
+    },
+    {
+     "img": "img/s1_11.jpg",
+     "title": "존재와 의식",
+     "year": "2006",
+     "size": "56×76.5cm",
+     "material": "Arches, Digital Ink-jet Print"
+    },
+    {
+     "img": "img/s1_12.jpg",
+     "title": "삶",
+     "year": "2006",
+     "size": "45×33×285cm",
+     "material": "관, 종이, 비닐, 소창, 조화, 와이어, 관덮개"
+    },
+    {
+     "img": "img/s1_13.jpg",
+     "title": "몸 속의 자연",
+     "year": "2006",
+     "size": "56×76.5cm",
+     "material": "Arches, Digital Ink-jet Print"
+    }
+   ]
+  },
+  {
+   "no": "02",
+   "slug": "no-brain-child",
+   "en": "No Brain Child",
+   "ko": "무뇌아이",
+   "info": "개인전 2회 · 2008.10.29 – 11.04 · 토포하우스, 서울",
+   "year": "2008",
+   "cover": "img/s2_03.jpg",
+   "works": [
+    {
+     "img": "img/s2_01.jpg",
+     "title": "포인트",
+     "year": "2008",
+     "size": "9×9×22cm",
+     "material": "F.R.P"
+    },
+    {
+     "img": "img/s2_02.jpg",
+     "title": "나와 다른 그들",
+     "year": "2008",
+     "size": "가변설치, (각) 8×7×9cm",
+     "material": "F.R.P"
+    },
+    {
+     "img": "img/s2_03.jpg",
+     "title": "무뇌아이",
+     "year": "2008",
+     "size": "가변설치, (각) 23×27×80cm",
+     "material": "F.R.P"
+    },
+    {
+     "img": "img/s2_04.jpg",
+     "title": "이상을 찾아서",
+     "year": "2008",
+     "size": "가변설치, (각) 14×14×30cm",
+     "material": "F.R.P"
+    },
+    {
+     "img": "img/s2_05.jpg",
+     "title": "브레인",
+     "year": "2008",
+     "size": "14×27×30cm",
+     "material": "브론즈"
+    },
+    {
+     "img": "img/s2_06.jpg",
+     "title": "무뇌아이 II",
+     "year": "2008",
+     "size": "20×12×24cm",
+     "material": "F.R.P"
+    },
+    {
+     "img": "img/s2_07.jpg",
+     "title": "설득",
+     "year": "2008",
+     "size": "10×12×22cm",
+     "material": "F.R.P"
+    },
+    {
+     "img": "img/s2_08.jpg",
+     "title": "위로 & 휴식",
+     "year": "2008",
+     "size": "50×23×25cm",
+     "material": "F.R.P"
+    },
+    {
+     "img": "img/s2_09.jpg",
+     "title": "무제",
+     "year": "2008",
+     "size": "20×19×34cm",
+     "material": "F.R.P"
+    },
+    {
+     "img": "img/s2_10.jpg",
+     "title": "새로운 여행",
+     "year": "2008",
+     "size": "30×30×19cm",
+     "material": "F.R.P"
+    },
+    {
+     "img": "img/s2_11.jpg",
+     "title": "날자 날자",
+     "year": "2008",
+     "size": "14×27×30cm",
+     "material": "브론즈"
+    }
+   ]
+  },
+  {
+   "no": "03",
+   "slug": "medical-art",
+   "en": "Medical Art",
+   "ko": "메디컬아트",
+   "info": "개인전 3회 · 박사청구전 · 홍익대학교 현대미술관 · 2016",
+   "year": "2016",
+   "cover": "img/s3_01.jpg",
+   "works": [
+    {
+     "img": "img/s3_01.jpg",
+     "title": "Human",
+     "year": "2016",
+     "size": "170×200×90cm",
+     "material": "합성수지"
+    },
+    {
+     "img": "img/s3_02.jpg",
+     "title": "HumanCube",
+     "year": "2016",
+     "size": "240×240×180cm",
+     "material": "F.R.P"
+    },
+    {
+     "img": "img/s3_03.jpg",
+     "title": "자아의 진실",
+     "year": "2006",
+     "size": "31×29×54cm",
+     "material": "F.R.P, 나무"
+    },
+    {
+     "img": "img/s3_04.jpg",
+     "title": "생각의 지배",
+     "year": "2016",
+     "size": "227×227×8cm",
+     "material": "석고, M.D.F, 합성수지, 영상"
+    },
+    {
+     "img": "img/s3_05.jpg",
+     "title": "Transform_a",
+     "year": "2016",
+     "size": "60×40cm",
+     "material": "Digital Ink-jet Print"
+    },
+    {
+     "img": "img/s3_06.jpg",
+     "title": "Human market",
+     "year": "2016",
+     "size": "30×30×7cm",
+     "material": "유리병, 파라핀, 유토"
+    },
+    {
+     "img": "img/s3_07.jpg",
+     "title": "존재와 의식",
+     "year": "2006",
+     "size": "56×76.5cm",
+     "material": "Arches, Digital Ink-jet Print"
+    },
+    {
+     "img": "img/s3_08.jpg",
+     "title": "Brain",
+     "year": "2016",
+     "size": "12×14×15cm",
+     "material": "석고"
+    },
+    {
+     "img": "img/s3_09.jpg",
+     "title": "Human map",
+     "year": "2016",
+     "size": "100×120cm",
+     "material": "Digital Ink-jet Print"
+    },
+    {
+     "img": "img/s3_10.jpg",
+     "title": "Transform_b",
+     "year": "2016",
+     "size": "60×62cm",
+     "material": "Digital Ink-jet Print"
+    }
+   ]
+  },
+  {
+   "no": "04",
+   "slug": "anatomy-drawing",
+   "en": "Anatomy Drawing",
+   "ko": "해부학 드로잉",
+   "info": "단체전 · 2006 – 2007",
+   "year": "2007",
+   "cover": "img/g_02.jpg",
+   "works": [
+    {
+     "img": "img/g_01.jpg",
+     "title": "Anatomy Drawing_A",
+     "year": "2007",
+     "size": "21×29cm",
+     "material": "디지털프린트, 컴퓨터"
+    },
+    {
+     "img": "img/g_02.jpg",
+     "title": "Anatomy Drawing_B",
+     "year": "2007",
+     "size": "21×29cm",
+     "material": "디지털프린트, 컴퓨터"
+    },
+    {
+     "img": "img/g_03.jpg",
+     "title": "Anatomy Drawing_C",
+     "year": "2007",
+     "size": "21×29cm",
+     "material": "디지털프린트, 컴퓨터"
+    },
+    {
+     "img": "img/g_04.jpg",
+     "title": "Anatomy Drawing_D",
+     "year": "2007",
+     "size": "21×29cm",
+     "material": "디지털프린트, 컴퓨터"
+    }
+   ]
+  },
+  {
+   "no": "05",
+   "slug": "commissions",
+   "en": "Commissions",
+   "ko": "조형물",
+   "info": "대학·기관 의뢰로 제작한 흉상과 조형물입니다.",
+   "year": "",
+   "cover": "img/m_02.jpg",
+   "works": [
+    {
+     "img": "img/m_01.jpg",
+     "title": "폰스 흉상",
+     "client": "연세대학교 치위생학과"
+    },
+    {
+     "img": "img/m_02.jpg",
+     "title": "췌플리 흉상",
+     "client": "연세대학교 치과대학"
+    },
+    {
+     "img": "img/m_03.jpg",
+     "title": "폰스 흉상",
+     "client": "연세대학교 원주의과대학 치위생학과"
+    },
+    {
+     "img": "img/m_04.jpg",
+     "title": "몽이앤반디 조형물 시안"
+    }
+   ]
+  }
+ ],
+ "shows": [
+  {
+   "title": "과학예술 2017 카본 프리 (Carbon Free)",
+   "info": "단체전 · 2017.12 – 2018.03.04 · 제주도립미술관 기획전시실",
+   "year": "2017",
+   "photos": [
+    {
+     "img": "img/cf_01.jpg",
+     "cap": "전시 전경 · 제주도립미술관 · 2017"
+    },
+    {
+     "img": "img/cf_02.jpg",
+     "cap": "전시 전경 · 제주도립미술관 · 2017"
+    },
+    {
+     "img": "img/cf_03.jpg",
+     "cap": "전시 포스터 · 2017"
+    }
+   ]
+  },
+  {
+   "title": "Brain Art 브레인아트",
+   "info": "초대전 · 제13회 오대산문화축전 특별초대전 · 2016.10.8 – 10.16 · 오대산 월정사 금강루",
+   "year": "2016",
+   "photos": [
+    {
+     "img": "img/ba_01.jpg",
+     "cap": "전시 전경 · 월정사 금강루 · 2016"
+    },
+    {
+     "img": "img/ba_02.jpg",
+     "cap": "전시 전경 · 월정사 금강루 · 2016"
+    },
+    {
+     "img": "img/ba_03.jpg",
+     "cap": "금강루 전시장 · 월정사 · 2016"
+    },
+    {
+     "img": "img/ba_04.jpg",
+     "cap": "전시 포스터 · 2016"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,78 @@
+"""작가 사이트 화면 점검 (Playwright). 실행: python3 tests/smoke.py"""
+import asyncio, os, subprocess, sys, time
+from playwright.async_api import async_playwright
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+PORT = 8790; BASE = f'http://localhost:{PORT}'
+fails = []
+def check(ok, msg):
+    if not ok: raise AssertionError(msg)
+
+async def page(b, w=1440, h=900):
+    pg = await b.new_page(viewport={'width': w, 'height': h}); pg.errors = []
+    pg.on('console', lambda m: pg.errors.append(m.text) if m.type == 'error' else None)
+    pg.on('pageerror', lambda e: pg.errors.append(str(e)))
+    return pg
+
+async def home(b):
+    pg = await page(b); await pg.goto(BASE + '/index.html'); await pg.wait_for_timeout(1200)
+    bg = await pg.evaluate("getComputedStyle(document.body).backgroundColor")
+    nums = [int(x) for x in bg[bg.index('(') + 1:-1].split(',')[:3]]
+    check(max(nums) < 45, f'바탕이 어둡지 않음 {bg}')
+    check(await pg.locator('.hero img').evaluate('e => e.complete && e.naturalWidth > 0'), '대표 사진 안 보임')
+    check(await pg.locator('a.room-link').count() == 5, '전시실 5개 링크 아님')
+    check(not pg.errors, f'콘솔 오류 {pg.errors}')
+
+async def room(b):
+    pg = await page(b); await pg.goto(BASE + '/room.html?r=no-brain-child'); await pg.wait_for_timeout(1200)
+    check(await pg.locator('figure.work').count() == 11, '무뇌아이 작품 11점 아님')
+    t = await pg.inner_text('figure.work >> nth=0')
+    check('포인트' in t and 'F.R.P' in t and '9×9×22cm' in t, f'벽 캡션 {t}')
+    await pg.locator('figure.work img').first.click(); await pg.wait_for_timeout(300)
+    check(await pg.locator('.lightbox').count() == 1, '사진 크게 보기 안 열림')
+    await pg.keyboard.press('Escape'); await pg.wait_for_timeout(200)
+    check(await pg.locator('.lightbox').count() == 0, 'Esc로 안 닫힘')
+    prevented = await pg.evaluate("(() => { const e = new MouseEvent('contextmenu', {bubbles: true, cancelable: true}); document.querySelector('figure.work img').dispatchEvent(e); return e.defaultPrevented; })()")
+    check(prevented, '오른쪽 클릭이 막히지 않음')
+    await pg.goto(BASE + '/room.html?r=없는방'); await pg.wait_for_timeout(600)
+    check(await pg.locator('a.room-link').count() == 5, '없는 전시실 주소에서 목록으로 안내 안 함')
+    check(not pg.errors, f'콘솔 오류 {pg.errors}')
+
+async def nbc(b):
+    pg = await page(b); await pg.goto(BASE + '/nbc.html'); await pg.wait_for_timeout(1200)
+    check(await pg.locator('figure.work').count() == 11, '무뇌아이 인형 사진 수')
+    check(await pg.locator('#goods').count() == 1, '굿즈 자리 없음')
+    check(not pg.errors, f'콘솔 오류 {pg.errors}')
+
+async def about(b):
+    pg = await page(b); await pg.goto(BASE + '/about.html'); await pg.wait_for_timeout(1200)
+    t = await pg.inner_text('main')
+    for s in ['2020 · 홍익대학교 미술학 박사', 'No Brain Child', '카본 프리', '브레인아트']:
+        check(s in t, f'작가 소개에 "{s}" 없음')
+    check('[전시명' not in t, '빈칸 표시가 그대로 나옴')
+    check(not pg.errors, f'콘솔 오류 {pg.errors}')
+
+async def mobile(b):
+    for path in ['/index.html', '/room.html?r=medical-art', '/nbc.html', '/about.html']:
+        pg = await page(b, 375, 760); await pg.goto(BASE + path); await pg.wait_for_timeout(900)
+        sw = await pg.evaluate('document.documentElement.scrollWidth')
+        check(sw <= 375, f'{path} 가로 넘침 {sw}')
+        check(await pg.locator('header nav a').count() >= 3, f'{path} 휴대폰 메뉴 없음')
+        await pg.close()
+
+async def main():
+    srv = subprocess.Popen([sys.executable, '-m', 'http.server', str(PORT)], cwd=ROOT, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    time.sleep(0.8)
+    try:
+        async with async_playwright() as p:
+            b = await p.chromium.launch()
+            only = sys.argv[1:]
+            for t in [home, room, nbc, about, mobile]:
+                if only and t.__name__ not in only: continue
+                try: await t(b); print('PASS', t.__name__)
+                except Exception as e: fails.append(t.__name__); print('FAIL', t.__name__ + ':', e)
+            await b.close()
+    finally:
+        srv.terminate()
+    print('OK' if not fails else f'FAILED ({len(fails)})')
+
+asyncio.run(main())
