@@ -49,15 +49,17 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--bronze); outlin
 @keyframes hlbar { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 
 /* 대문 아래 (Lisson 배치): 소개 글 → 작가 사진 → 인용 → 대표작 → 전시 */
-.ls-intro { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: 40px; padding: 120px var(--pad) 80px; border-top: 1px solid var(--line); }
-.ls-intro h2 { margin: 0; font: italic 400 clamp(28px, 3vw, 40px)/1.1 var(--display); color: var(--dim); }
+.ls-intro { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: clamp(32px, 5vw, 80px); align-items: start; padding: 120px var(--pad) 140px; border-top: 1px solid var(--line); }
+.ls-text { position: sticky; top: 110px; }
+.ls-intro h2 { margin: 0 0 28px; font: italic 400 clamp(28px, 3vw, 40px)/1.1 var(--display); color: var(--dim); }
 .ls-intro p { margin: 0 0 1em; max-width: 36em; font-size: 18px; line-height: 1.8; }
 .ls-links { display: flex; gap: 28px; font-size: 14px !important; }
 .ls-links a { color: var(--light); box-shadow: inset 0 -1px 0 var(--bronze); }
-.ls-portrait { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: 40px; padding: 0 var(--pad) 120px; }
-.ls-portrait figure { grid-column: 2; margin: 0; }
-.ls-portrait img { width: 100%; filter: grayscale(.25) brightness(.92); }
-.ls-portrait figcaption { margin-top: 10px; color: var(--dim); font-size: 13px; }
+.ls-photo { margin: 0; }
+.ls-photo img { display: block; width: 100%; }
+.ls-photo figcaption { margin-top: 10px; color: var(--dim); font-size: 13px; }
+.bio-photo { margin: 40px 0 0; max-width: 34em; }
+.bio-photo img { display: block; width: 100%; }
 .ls-quote { padding: 0 var(--pad) 140px; }
 .ls-quote p { margin: 0 0 0 auto; max-width: 18em; font: 400 clamp(30px, 3.6vw, 54px)/1.25 var(--display); color: var(--light); }
 .ls-works { padding: 0 var(--pad) 140px; }
@@ -165,9 +167,8 @@ figcaption.label b { display: block; margin-bottom: 4px; font: 600 15px/1.4 var(
   .hl-who h1 span { padding-left: .4em; }
   .hl-cap { position: relative; display: block; right: 0; bottom: 0; max-width: none; text-align: left; padding: 18px var(--pad) 0; }
   .hl-count { position: relative; left: 0; bottom: 0; width: auto; padding: 18px var(--pad) 36px; }
-  .ls-intro, .ls-portrait { grid-template-columns: 1fr; gap: 20px; padding-top: 72px; }
-  .ls-portrait { padding-top: 0; padding-bottom: 80px; }
-  .ls-portrait figure { grid-column: 1; }
+  .ls-intro { grid-template-columns: 1fr; gap: 28px; padding-top: 72px; padding-bottom: 80px; }
+  .ls-text { position: static; }
   .ls-quote, .ls-works { padding-bottom: 80px; }
   .ls-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 40px 16px; }
   .ls-w1, .ls-w2, .ls-w3, .ls-w4, .ls-w5, .ls-w6 { grid-column: auto / span 6; margin-top: 0; }

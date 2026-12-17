@@ -100,15 +100,12 @@ const views = {
       </section>
 
       <section class="ls-intro">
-        <h2>Dongsu Jang</h2>
-        <div>
+        <div class="ls-text">
+          <h2>Dongsu Jang</h2>
           <p>조각을 전공하고 2002년 연세대학교 의과대학 해부학교실에서 의학 그림을 그리기 시작했습니다. 2010년 스튜디오미드를 세워 메디컬 일러스트레이터로 일하면서, 인체와 뇌를 주제로 한 조각과 설치 작업을 개인전 세 차례로 발표했습니다.</p>
           <p class="ls-links"><a href="about.html">전시 이력</a><a href="${INSTAGRAM}" target="_blank" rel="noopener">Instagram</a></p>
         </div>
-      </section>
-
-      <section class="ls-portrait">
-        <figure><img src="img/artist.jpg" alt="작품 옆에 선 장동수" loading="lazy"><figcaption>장동수와 작품</figcaption></figure>
+        <figure class="ls-photo"><img src="img/artist-work.jpg" alt="흉상을 다듬고 있는 장동수" loading="lazy"><figcaption>흉상을 다듬고 있는 장동수</figcaption></figure>
       </section>
 
       <section class="ls-quote"><p>[대표님 작가 노트 한 문장 — 받으면 넣습니다]</p></section>
@@ -180,6 +177,7 @@ const views = {
             <div><dt>전시</dt><dd>개인전 3회 · 단체전·초대전 다수</dd></div>
             <div><dt>연락</dt><dd class="links"><a href="${INSTAGRAM}" target="_blank" rel="noopener">인스타그램 @_artanato</a></dd></div>
           </dl>
+          <figure class="bio-photo"><img src="img/artist-work.jpg" alt="흉상을 다듬고 있는 장동수" loading="lazy"></figure>
         </div>
         <div class="cv">
           <h2>전시 이력</h2>

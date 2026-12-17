@@ -26,7 +26,8 @@ async def home(b):
     check(cap1 != cap2, f'다음 작품으로 안 바뀜 {cap1}')
     # Lisson 배치: 소개 → 작가 사진 → 인용 → 대표작 6점 → 전시 목록
     order = await pg.evaluate("[...document.querySelectorAll('main > section')].map(s => s.className.split(' ')[0])")
-    check(order == ['hl', 'ls-intro', 'ls-portrait', 'ls-quote', 'ls-works', 'ls-shows'], f'구역 순서 {order}')
+    check(order == ['hl', 'ls-intro', 'ls-quote', 'ls-works', 'ls-shows'], f'구역 순서 {order}')
+    check(await pg.locator('.ls-intro .ls-photo img[src="img/artist-work.jpg"]').count() == 1, '작가 소개 옆에 작업 사진이 없음')
     check(await pg.locator('.ls-w').count() == 6, '대표작 6점 아님')
     check(await pg.locator('.ls-shows li').count() == 5, '전시 목록 5개 아님')
     check(not pg.errors, f'콘솔 오류 {pg.errors}')
@@ -58,6 +59,7 @@ async def about(b):
     for s in ['2020 · 홍익대학교 미술학 박사', 'No Brain Child', '카본 프리', '브레인아트']:
         check(s in t, f'작가 소개에 "{s}" 없음')
     check('[전시명' not in t, '빈칸 표시가 그대로 나옴')
+    check(await pg.evaluate("(() => { const i = document.querySelector('.bio-photo img'); return !!i && i.naturalWidth > 1000; })()"), 'About에 작업 사진이 안 보임')
     check(not pg.errors, f'콘솔 오류 {pg.errors}')
 
 async def mobile(b):
