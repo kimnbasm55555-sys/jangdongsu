@@ -102,7 +102,7 @@ const views = {
       <section class="ls-intro">
         <div class="ls-text">
           <h2>Dongsu Jang</h2>
-          <p>조각을 전공하고 2002년 연세대학교 의과대학 해부학교실에서 의학 그림을 그리기 시작했습니다. 2010년 스튜디오미드를 세워 메디컬 일러스트레이터로 일하면서, 인체와 뇌를 주제로 한 조각과 설치 작업을 개인전 세 차례로 발표했습니다.</p>
+          <p>조각을 전공하고 2002년 연세대학교 의과대학 해부학교실에서 의학 그림을 그리기 시작했습니다. 2010년 studioMID(스튜디오엠아이디)를 세워 메디컬 일러스트레이터로 일하면서, 인체와 뇌를 주제로 한 조각과 설치 작업을 개인전 세 차례로 발표했습니다.</p>
           <p class="ls-links"><a href="about.html">전시 이력</a><a href="${INSTAGRAM}" target="_blank" rel="noopener">Instagram</a></p>
         </div>
         <figure class="ls-photo"><img src="img/artist-work.jpg" alt="흉상을 다듬고 있는 장동수" loading="lazy"><figcaption>흉상을 다듬고 있는 장동수</figcaption></figure>
@@ -171,7 +171,7 @@ const views = {
       <section class="about">
         <div class="bio">
           <h1>About</h1>
-          <p>조각을 전공하고 2002년 연세대학교 의과대학 해부학교실에서 의학 그림을 그리기 시작했습니다. 2010년 스튜디오미드를 세워 메디컬 일러스트레이터로 일하면서, 인체와 뇌를 주제로 한 조각과 설치 작업을 개인전 세 차례로 발표했습니다.</p>
+          <p>조각을 전공하고 2002년 연세대학교 의과대학 해부학교실에서 의학 그림을 그리기 시작했습니다. 2010년 studioMID(스튜디오엠아이디)를 세워 메디컬 일러스트레이터로 일하면서, 인체와 뇌를 주제로 한 조각과 설치 작업을 개인전 세 차례로 발표했습니다.</p>
           <dl class="facts">
             <div><dt>학력</dt><dd>2020 · 홍익대학교 미술학 박사</dd></div>
             <div><dt>전시</dt><dd>개인전 3회 · 단체전·초대전 다수</dd></div>
