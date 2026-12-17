@@ -41,6 +41,24 @@ function zoom() {
   });
 }
 
+// 대문에 차례로 걸 작품(사진 파일 이름)과 대표작
+const HERO = ['s3_01', 's3_03', 's3_08', 's1_02', 's2_09', 's1_10'];
+const FEATURED = ['s3_02', 's1_03', 's2_03', 's3_04', 's2_11', 's1_05'];
+
+async function startHero(picks) {
+  const root = document.querySelector('.hl');
+  if (!root || !picks.length) return;
+  const { mountHeroLines, SHOW, SWAP } = await import('./hero-lines.js');
+  const cap = root.querySelector('.hl-cap'), count = root.querySelector('.hl-count span'), bar = root.querySelector('.hl-count i');
+  mountHeroLines(root, picks, (i) => {
+    const w = picks[i];
+    cap.href = `room.html?r=${w.room.slug}`;
+    cap.innerHTML = `<b>${esc(w.title)}</b><span>${esc([w.material, w.size, w.year].filter(Boolean).join(', '))}</span>`;
+    count.textContent = `${String(i + 1).padStart(2, '0')} / ${String(picks.length).padStart(2, '0')}`;
+    bar.style.setProperty('--d', `${SHOW + SWAP}ms`); bar.classList.remove('run'); void bar.offsetWidth; bar.classList.add('run');
+  });
+}
+
 // 벽 캡션: 제목 / 재료 / 크기 / 연도 (조형물은 의뢰처)
 const capText = (w) => [w.title, w.material || w.client, w.size, w.year].filter(Boolean).join(', ');
 const label = (w) => `<figcaption class="label"><b>${esc(w.title)}</b>${[w.material || w.client, w.size, w.year].filter(Boolean).map(esc).join('<br>')}</figcaption>`;
@@ -60,16 +78,59 @@ const roomList = (rooms) => `
 
 const views = {
   home(d) {
-    const hero = d.rooms.find((r) => r.slug === 'medical-art').works[0];
+    const all = d.rooms.flatMap((r) => r.works.map((w) => ({ ...w, room: r })));
+    const byImg = (f) => all.find((w) => w.img === `img/${f}.jpg`);
+    const picks = HERO.map(byImg).filter(Boolean);
+    const featured = FEATURED.map(byImg).filter(Boolean);
+    const solo = d.rooms.filter((r) => /개인전/.test(r.info)).map((r) => ({ y: r.year, t: `${r.en} ${r.ko}`, i: r.info, img: r.cover, href: `room.html?r=${r.slug}` }));
+    const group = d.shows.map((s) => ({ y: s.year, t: s.title, i: s.info, img: s.photos[0]?.img, href: 'about.html' }));
+    const shows = [...solo, ...group].sort((a, b) => b.y.localeCompare(a.y));
+    queueMicrotask(() => startHero(picks));
     return `
-      <section class="hero">
-        <div class="who">
+      <section class="hl" aria-label="대표 작품">
+        <canvas aria-hidden="true"></canvas>
+        <div class="hl-who">
           <h1>Dongsu <span>Jang</span></h1>
           <p>조각을 전공하고 의과대학 해부학교실에서 인체를 그려 온 장동수의 전시와 조형 작업을 모았습니다.</p>
         </div>
-        <figure><img src="${esc(hero.img)}" alt="${esc(hero.title)}" fetchpriority="high"><figcaption>${esc(capText(hero))}</figcaption></figure>
+        <a class="hl-cap" href="room.html?r=${picks[0].room.slug}">
+          <b>${esc(picks[0].title)}</b><span>${esc([picks[0].material, picks[0].size, picks[0].year].filter(Boolean).join(', '))}</span>
+        </a>
+        <div class="hl-count"><span>01 / ${String(picks.length).padStart(2, '0')}</span><i></i></div>
       </section>
-      ${roomList(d.rooms)}`;
+
+      <section class="ls-intro">
+        <h2>Dongsu Jang</h2>
+        <div>
+          <p>조각을 전공하고 2002년 연세대학교 의과대학 해부학교실에서 의학 그림을 그리기 시작했습니다. 2010년 스튜디오미드를 세워 메디컬 일러스트레이터로 일하면서, 인체와 뇌를 주제로 한 조각과 설치 작업을 개인전 세 차례로 발표했습니다.</p>
+          <p class="ls-links"><a href="about.html">전시 이력</a><a href="${INSTAGRAM}" target="_blank" rel="noopener">Instagram</a></p>
+        </div>
+      </section>
+
+      <section class="ls-portrait">
+        <figure><img src="img/artist.jpg" alt="작품 옆에 선 장동수" loading="lazy"><figcaption>장동수와 작품</figcaption></figure>
+      </section>
+
+      <section class="ls-quote"><p>[대표님 작가 노트 한 문장 — 받으면 넣습니다]</p></section>
+
+      <section class="ls-works">
+        <h2>대표작</h2>
+        <div class="ls-grid">${featured.map((w, k) => `
+          <a class="ls-w ls-w${k + 1}" href="room.html?r=${w.room.slug}">
+            <img src="${esc(w.img)}" alt="${esc(w.title)}" loading="lazy">
+            <span class="ls-l"><b>${esc(w.title)}</b>${esc([w.year, w.material, w.size].filter(Boolean).join(' · '))}</span>
+          </a>`).join('')}
+        </div>
+      </section>
+
+      <section class="ls-shows" id="rooms">
+        <h2>전시</h2>
+        <ol>${shows.map((e) => `
+          <li><a href="${e.href}">
+            ${e.img ? `<img src="${esc(e.img)}" alt="" loading="lazy">` : '<span class="ph"></span>'}
+            <span class="t">${esc(e.t)}</span><span class="i">${esc(e.i)}</span><span class="y">${esc(e.y)}</span>
+          </a></li>`).join('')}</ol>
+      </section>`;
   },
   room(d) {
     const slug = new URLSearchParams(location.search).get('r');

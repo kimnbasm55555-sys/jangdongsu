@@ -18,8 +18,17 @@ async def home(b):
     bg = await pg.evaluate("getComputedStyle(document.body).backgroundColor")
     nums = [int(x) for x in bg[bg.index('(') + 1:-1].split(',')[:3]]
     check(max(nums) < 45, f'바탕이 어둡지 않음 {bg}')
-    check(await pg.locator('.hero img').evaluate('e => e.complete && e.naturalWidth > 0'), '대표 사진 안 보임')
-    check(await pg.locator('a.room-link').count() == 5, '전시실 5개 링크 아님')
+    # 대문: 캔버스에 첫 작품이 그려지고, 5초 뒤 줄무늬 전환 후 다음 작품 캡션으로 바뀜
+    check(await pg.locator('.hl.on canvas').count() == 1, '대문 캔버스가 안 켜짐')
+    lit = await pg.evaluate("(() => { const c = document.querySelector('.hl canvas'); const d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data; let n = 0; for (let i = 3; i < d.length; i += 400) if (d[i] > 0) n++; return n; })()")
+    check(lit > 100, f'대문에 작품이 안 그려짐 {lit}')
+    cap1 = await pg.inner_text('.hl-cap b'); await pg.wait_for_timeout(5600); cap2 = await pg.inner_text('.hl-cap b')
+    check(cap1 != cap2, f'다음 작품으로 안 바뀜 {cap1}')
+    # Lisson 배치: 소개 → 작가 사진 → 인용 → 대표작 6점 → 전시 목록
+    order = await pg.evaluate("[...document.querySelectorAll('main > section')].map(s => s.className.split(' ')[0])")
+    check(order == ['hl', 'ls-intro', 'ls-portrait', 'ls-quote', 'ls-works', 'ls-shows'], f'구역 순서 {order}')
+    check(await pg.locator('.ls-w').count() == 6, '대표작 6점 아님')
+    check(await pg.locator('.ls-shows li').count() == 5, '전시 목록 5개 아님')
     check(not pg.errors, f'콘솔 오류 {pg.errors}')
 
 async def room(b):
