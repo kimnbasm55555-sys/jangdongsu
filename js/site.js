@@ -6,8 +6,11 @@ const MID = 'https://studiomid.vercel.app/';
 
 function header() {
   const roomSlug = new URLSearchParams(location.search).get('r');
-  const nav = [['about.html', 'About', 'about'], ['room.html?r=medical-art', 'Medical Art', 'medical-art'], ['nbc.html', 'No Brain Child', 'nbc'], ['room.html?r=medical-sculpture', 'Medical Sculpture', 'medical-sculpture']];
-  const on = (k) => (page === 'room' ? k === roomSlug || (k === 'nbc' && roomSlug === 'no-brain-child') : k === page);
+  const nav = [['index.html#rooms', 'Works', 'home'], ['about.html', 'About', 'about'], ['room.html?r=medical-art', 'Medical Art', 'medical-art'], ['nbc.html', 'No Brain Child', 'nbc'], ['room.html?r=medical-sculpture', 'Medical Sculpture', 'medical-sculpture']];
+  const menuRooms = ['medical-art', 'medical-sculpture', 'no-brain-child'];
+  const on = (k) => (page === 'room'
+    ? k === roomSlug || (k === 'nbc' && roomSlug === 'no-brain-child') || (k === 'home' && !menuRooms.includes(roomSlug))
+    : k === page);
   document.body.insertAdjacentHTML('afterbegin', `
     <header class="top">
       <a class="name" href="index.html">Dongsu Jang</a>

@@ -52,7 +52,7 @@ async def texts(b):
     # 도록 글 전문 · Medical Art 메뉴 · 특별초대전 합치기
     pg = await page(b); await pg.goto(BASE + '/index.html'); await pg.wait_for_timeout(800)
     navs = await pg.locator('header.top nav a').all_inner_texts()
-    check(navs == ['About', 'Medical Art', 'No Brain Child', 'Medical Sculpture'], f'메뉴 순서 {navs}')
+    check(navs == ['Works', 'About', 'Medical Art', 'No Brain Child', 'Medical Sculpture'], f'메뉴 순서 {navs}')
     check(await pg.locator('footer.foot a:has-text("Instagram")').count() == 1, '하단에 Instagram 없음')
     q = await pg.inner_text('.ls-quote')
     check('몸과 마음은 하나' in q and '[' not in q, f'대문 인용 {q}')
