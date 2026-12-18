@@ -102,12 +102,13 @@ async def gallery(b):
 
 async def film(b):
     pg = await page(b); await pg.goto(BASE + '/about.html'); await pg.wait_for_timeout(1000)
-    check(await pg.locator('.film-play').count() == 1, 'About에 영상이 없음')
-    check('CJ ENM 인사이트 TV' in await pg.inner_text('.film'), '영상 정보가 없음')
+    check(await pg.locator('.film').count() == 0, 'About에 예전 영상이 남아 있음')
+    await pg.goto(BASE + '/room.html?r=medical-art'); await pg.wait_for_timeout(1000)
+    check(await pg.locator('.film-play').count() == 1, 'Medical Art에 전시 영상이 없음')
     check(await pg.locator('.film iframe').count() == 0, '처음부터 유튜브를 불러옴')
     await pg.click('.film-play'); await pg.wait_for_timeout(300)
     src = await pg.locator('.film iframe').get_attribute('src')
-    check('youtube-nocookie.com/embed/PHn5CRAnVCA' in src, f'영상 주소 {src}')
+    check('youtube-nocookie.com/embed/COMO7NaB4tU' in src, f'영상 주소 {src}')
 
 async def nbc(b):
     pg = await page(b); await pg.goto(BASE + '/nbc.html'); await pg.wait_for_timeout(1200)

@@ -152,7 +152,7 @@ const special = (sp, show) => sp ? `
 // 영상: 처음엔 표지 그림만, 누르면 유튜브 재생 (페이지가 무거워지지 않게)
 const film = (v) => `
   <section class="film">
-    <h2 class="sec">영상</h2>
+    <h2 class="sec">전시 영상</h2>
     <div class="film-box">
       <button class="film-play" type="button" data-yt="${esc(v.id)}" aria-label="${esc(v.title)} 재생">
         <img src="https://i.ytimg.com/vi/${esc(v.id)}/maxresdefault.jpg" alt="" loading="lazy"><span class="film-btn" aria-hidden="true"></span>
@@ -259,6 +259,7 @@ const views = {
         ${facts(d.texts.rooms[r.slug]?.facts)}
       </section>
       <section class="wall">${r.works.map(work).join('')}</section>
+      ${extra.video ? film(extra.video) : ''}
       ${viewStrip(extra.views)}
       ${special(extra.special, sp)}
       ${texts(extra.texts, d.texts.source)}
@@ -329,8 +330,7 @@ const views = {
               ${e.photos ? `<span class="photos">${e.photos.map((p) => `<img src="${esc(p.img)}" alt="${esc(p.cap)}" data-cap="${esc(p.cap)}" loading="lazy">`).join('')}</span>` : ''}</span>
             </li>`).join('')}</ol>
         </div>
-      </section>
-      ${(d.texts.videos || []).map(film).join('')}`;
+      </section>`;
   },
 };
 
