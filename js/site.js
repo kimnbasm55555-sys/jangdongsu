@@ -5,11 +5,13 @@ const INSTAGRAM = 'https://www.instagram.com/_artanato/';
 const MID = 'https://studiomid.vercel.app/';
 
 function header() {
-  const nav = [['index.html#rooms', 'Works', 'home'], ['nbc.html', 'No Brain Child', 'nbc'], ['about.html', 'About', 'about']];
+  const roomSlug = new URLSearchParams(location.search).get('r');
+  const nav = [['index.html#rooms', 'Works', 'home'], ['room.html?r=medical-art', 'Medical Art', 'ma'], ['nbc.html', 'No Brain Child', 'nbc'], ['about.html', 'About', 'about']];
+  const on = (k) => (page === 'room' ? (roomSlug === 'medical-art' ? k === 'ma' : k === 'home') : k === page);
   document.body.insertAdjacentHTML('afterbegin', `
     <header class="top">
       <a class="name" href="index.html">Dongsu Jang</a>
-      <nav aria-label="메뉴">${nav.map(([h, t, k]) => `<a href="${h}"${k === page || (page === 'room' && k === 'home') ? ' class="on"' : ''}>${t}</a>`).join('')}
+      <nav aria-label="메뉴">${nav.map(([h, t, k]) => `<a href="${h}"${on(k) ? ' class="on"' : ''}>${t}</a>`).join('')}
         <a href="${INSTAGRAM}" target="_blank" rel="noopener">Instagram</a></nav>
     </header>`);
   document.body.insertAdjacentHTML('beforeend', `
@@ -26,7 +28,7 @@ function protect() {
 }
 function zoom() {
   document.addEventListener('click', (e) => {
-    const img = e.target.closest('figure.work img, .photos img');
+    const img = e.target.closest('figure.work img, .photos img, .views img');
     if (!img) return;
     const box = document.createElement('div');
     box.className = 'lightbox';
@@ -64,6 +66,51 @@ const capText = (w) => [w.title, w.material || w.client, w.size, w.year].filter(
 const label = (w) => `<figcaption class="label"><b>${esc(w.title)}</b>${[w.material || w.client, w.size, w.year].filter(Boolean).map(esc).join('<br>')}</figcaption>`;
 const work = (w, i) => `<figure class="work"><img src="${esc(w.img)}" alt="${esc(w.title)}" data-cap="${esc(capText(w))}" loading="${i < 2 ? 'eager' : 'lazy'}">${label(w)}</figure>`;
 
+// 전시 정보 · 전시 장면 · 글 (data/texts.json)
+const facts = (list) => list?.length ? `<dl class="facts show-facts">${list.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>` : '';
+const viewStrip = (list) => list?.length ? `
+  <section class="views">
+    <h2 class="sec">전시 장면 · 세부</h2>
+    <div class="views-row">${list.map((v) => `<figure><img src="${esc(v.img)}" alt="${esc(v.cap)}" data-cap="${esc(v.cap)}" loading="lazy"><figcaption>${esc(v.cap)}</figcaption></figure>`).join('')}</div>
+  </section>` : '';
+const paras = (list, open = 2) => list.length > open + 1
+  ? `${list.slice(0, open).map((x) => `<p>${esc(x)}</p>`).join('')}<details><summary>전문 보기</summary>${list.slice(open).map((x) => `<p>${esc(x)}</p>`).join('')}</details>`
+  : list.map((x) => `<p>${esc(x)}</p>`).join('');
+const qaHtml = (qa, open = 4) => {
+  const item = (x) => `<div class="qa${x.q ? ' q' : ''}"><span class="who">${esc(x.who)}</span><div>${x.p.map((y) => `<p>${esc(y)}</p>`).join('')}</div></div>`;
+  return qa.length > open + 1
+    ? `${qa.slice(0, open).map(item).join('')}<details><summary>전문 보기</summary>${qa.slice(open).map(item).join('')}</details>`
+    : qa.map(item).join('');
+};
+const textBlock = (t) => `
+  <article class="text">
+    <div class="text-k">${esc(t.kind)}</div>
+    <div class="text-b">
+      <h3>${esc(t.title)}</h3>
+      <p class="by">${esc(t.author)}</p>
+      ${t.summary ? `<p>${esc(t.summary)}</p>` : ''}
+      ${t.qa ? qaHtml(t.qa) : ''}
+      ${t.full?.length ? paras(t.full) : ''}
+      ${t.source ? `<p class="src-one">출처: ${esc(t.source)}</p>` : ''}
+    </div>
+  </article>`;
+const texts = (list, src) => list?.length ? `
+  <section class="texts">
+    <h2 class="sec">글</h2>
+    ${list.map(textBlock).join('')}
+  </section>` : '';
+
+const special = (sp, show) => sp ? `
+  <section class="special" id="${esc(sp.id)}">
+    <h2 class="sec">${esc(sp.label)}</h2>
+    <div class="special-head">
+      <h3>${esc(sp.title)} <span>${esc(sp.ko)}</span></h3>
+      <p>${esc(sp.lead)}</p>
+      ${facts(sp.facts)}
+    </div>
+  </section>
+  ${show ? viewStrip(show.photos.map((p) => ({ img: p.img, cap: p.cap }))).replace('<h2 class="sec">전시 장면 · 세부</h2>', '') : ''}` : '';
+
 const roomList = (rooms) => `
   <section class="rooms" id="rooms">
     <h2>전시실</h2>
@@ -83,8 +130,8 @@ const views = {
     const picks = HERO.map(byImg).filter(Boolean);
     const featured = FEATURED.map(byImg).filter(Boolean);
     const solo = d.rooms.filter((r) => /개인전/.test(r.info)).map((r) => ({ y: r.year, t: `${r.en} ${r.ko}`, i: r.info, img: r.cover, href: `room.html?r=${r.slug}` }));
-    const group = d.shows.map((s) => ({ y: s.year, t: s.title, i: s.info, img: s.photos[0]?.img, href: 'about.html' }));
-    const shows = [...solo, ...group].sort((a, b) => b.y.localeCompare(a.y));
+    const shows = solo.sort((a, b) => a.y.localeCompare(b.y));
+    const others = d.rooms.filter((r) => !/개인전/.test(r.info));
     queueMicrotask(() => startHero(picks));
     return `
       <section class="hl" aria-label="대표 작품">
@@ -108,7 +155,7 @@ const views = {
         <figure class="ls-photo"><img src="img/artist-work.jpg" alt="흉상을 다듬고 있는 장동수" loading="lazy"><figcaption>흉상을 다듬고 있는 장동수</figcaption></figure>
       </section>
 
-      <section class="ls-quote"><p>[대표님 작가 노트 한 문장 — 받으면 넣습니다]</p></section>
+      <section class="ls-quote"><p>${esc(d.texts.quote?.text || '')}</p>${d.texts.quote?.by ? `<span>${esc(d.texts.quote.by)}</span>` : ''}</section>
 
       <section class="ls-works">
         <h2>대표작</h2>
@@ -127,25 +174,59 @@ const views = {
             ${e.img ? `<img src="${esc(e.img)}" alt="" loading="lazy">` : '<span class="ph"></span>'}
             <span class="t">${esc(e.t)}</span><span class="i">${esc(e.i)}</span><span class="y">${esc(e.y)}</span>
           </a></li>`).join('')}</ol>
+        <p class="ls-others">그 밖의 작업 ${others.map((r) => `<a href="room.html?r=${r.slug}">${esc(r.ko)}</a>`).join('')}<a href="about.html">전시 이력 전체</a></p>
       </section>`;
   },
   room(d) {
-    const slug = new URLSearchParams(location.search).get('r');
+    const q = new URLSearchParams(location.search);
+    if (q.get('s')) return views.show(d, q.get('s'));
+    const slug = q.get('r');
     const i = d.rooms.findIndex((r) => r.slug === slug);
     if (i < 0) return `<section class="room-head"><h1>Works</h1><p class="info">찾는 전시실이 없습니다. 아래 목록에서 골라 주세요.</p></section>${roomList(d.rooms)}`;
-    const r = d.rooms[i], prev = d.rooms[i - 1], next = d.rooms[i + 1];
+    const r = d.rooms[i];
+    const group = d.rooms.filter((x) => /개인전/.test(x.info) === /개인전/.test(r.info));
+    const j = group.indexOf(r), prev = group[j - 1], next = group[j + 1];
+    const extra = d.texts.rooms[r.slug] || {};
+    const sp = extra.special && d.shows.find((x) => x.slug === extra.special.id);
     document.title = `${r.en} — Dongsu Jang`;
     return `
       <section class="room-head">
-        <span class="no">Room ${r.no}</span>
+        <span class="no">${/개인전/.test(r.info) ? `Exhibition ${r.no}` : `Room ${r.no}`}</span>
         <h1>${esc(r.en)}</h1>
         <div class="k">${esc(r.ko)}</div>
         <p class="info">${esc(r.info)}</p>
+        ${facts(d.texts.rooms[r.slug]?.facts)}
       </section>
       <section class="wall">${r.works.map(work).join('')}</section>
+      ${viewStrip(extra.views)}
+      ${special(extra.special, sp)}
+      ${texts(extra.texts, d.texts.source)}
       <nav class="room-nav" aria-label="다른 전시실">
         ${prev ? `<a href="room.html?r=${prev.slug}"><small>이전 전시실</small><span>${esc(prev.en)}</span></a>` : ''}
         ${next ? `<a class="next" href="room.html?r=${next.slug}"><small>다음 전시실</small><span>${esc(next.en)}</span></a>` : `<a class="next" href="index.html#rooms"><small>전시실 목록</small><span>Works</span></a>`}
+      </nav>`;
+  },
+  show(d, slug) {
+    const s = d.shows.find((x) => x.slug === slug);
+    if (!s) return `<section class="room-head"><h1>Works</h1><p class="info">찾는 전시가 없습니다. 아래 목록에서 골라 주세요.</p></section>${roomList(d.rooms)}`;
+    const t = d.texts.shows[slug];
+    if (t.merge) { location.replace(`room.html?r=${t.merge}#${slug}`); return ''; }
+    const all = d.rooms.flatMap((r) => r.works);
+    const shown = (t.works || []).map((f) => all.find((w) => w.img === `img/${f}.jpg`)).filter(Boolean);
+    document.title = `${t.en} — Dongsu Jang`;
+    return `
+      <section class="room-head">
+        <span class="no">${esc(s.year)}</span>
+        <h1>${esc(t.en)}</h1>
+        <div class="k">${esc(t.ko)}</div>
+        ${facts(t.facts)}
+      </section>
+      ${viewStrip(s.photos.map((p) => ({ img: p.img, cap: p.cap })))}
+      ${shown.length ? `<section class="wall"><p class="wall-note">${esc(t.worksNote || '')}</p>${shown.map(work).join('')}</section>` : ''}
+      ${texts(t.texts, d.texts.source)}
+      <nav class="room-nav" aria-label="다른 전시">
+        <a href="about.html"><small>작가 소개</small><span>전시 이력</span></a>
+        <a class="next" href="index.html#rooms"><small>전시실 목록</small><span>Works</span></a>
       </nav>`;
   },
   nbc(d) {
@@ -165,7 +246,7 @@ const views = {
   },
   about(d) {
     const solo = d.rooms.filter((r) => /개인전/.test(r.info)).map((r) => ({ y: r.year, t: `${r.en} ${r.ko}`, i: r.info, href: `room.html?r=${r.slug}` }));
-    const group = d.shows.map((s) => ({ y: s.year, t: s.title, i: s.info, photos: s.photos }));
+    const group = d.shows.map((s) => ({ y: s.year, t: s.title, i: s.info, photos: s.photos, href: s.href || '' }));
     const all = [...solo, ...group].sort((a, b) => b.y.localeCompare(a.y));
     return `
       <section class="about">
@@ -194,6 +275,19 @@ const views = {
 header();
 protect();
 zoom();
-const data = await fetch('data/rooms.json').then((r) => r.json());
+const [data, extra] = await Promise.all([
+  fetch('data/rooms.json').then((r) => r.json()),
+  fetch('data/texts.json').then((r) => (r.ok ? r.json() : {})).catch(() => ({})),
+]);
+data.texts = { rooms: {}, shows: {}, ...extra };
+// 초대전·단체전에 상세 페이지 주소(slug) 붙이기
+for (const [slug, t] of Object.entries(data.texts.shows)) {
+  const s = data.shows.find((x) => x.title.includes(t.match));
+  if (s) {
+    s.slug = slug;
+    s.href = t.merge ? `room.html?r=${t.merge}#${slug}` : `room.html?s=${slug}`;
+    for (const p of t.photos || []) if (!s.photos.some((x) => x.img === p.img)) s.photos.push(p);
+  }
+}
 document.querySelector('main').innerHTML = views[page](data);
 if (location.hash) document.querySelector(location.hash)?.scrollIntoView();

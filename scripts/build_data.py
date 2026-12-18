@@ -31,11 +31,14 @@ ROOMS = [  # (번호, slug, post id, 영문 제목, 한글 제목, 대표 사진
     ('04', 'anatomy-drawing', 6, 'Anatomy Drawing', '해부학 드로잉', 1),
     ('05', 'commissions', 7, 'Commissions', '조형물', 1),
 ]
+FIX = {'자아의 진실': {'year': '2007'}}  # 2026-12-18 작가 확인
 rooms = []
 for no, slug, pid, en, ko, cover in ROOMS:
     p = posts[pid]
     info = p['body'].replace(' · [전시명·장소]', '')
     works = [dict(img=copy(i), **label(c)) for i, c in zip(p['images'], p['captions'])]
+    for w in works:  # 작가 확인으로 고친 값
+        w.update(FIX.get(w['title'], {}))
     if slug == 'commissions':  # 조형물은 재료 대신 의뢰처
         for w in works:
             if 'material' in w: w['client'] = w.pop('material')

@@ -120,6 +120,44 @@ figcaption.label b { display: block; margin-bottom: 4px; font: 600 15px/1.4 var(
 .room-nav a:hover span { color: #fff; }
 .room-nav .next { text-align: right; margin-left: auto; }
 
+/* 전시 정보 · 전시 장면 · 글 (도록에서 옮김) */
+.show-facts { max-width: 760px; margin: 28px 0 0; }
+.show-facts div { grid-template-columns: 5em 1fr; }
+.wall-note { margin: 24px 0 0; color: var(--dim); font-size: 14px; }
+.views { padding: 72px var(--pad) 0; }
+.views-row { display: flex; gap: 20px; margin-top: 16px; overflow-x: auto; padding-bottom: 8px; scrollbar-color: var(--line) transparent; }
+.views figure { flex: 0 0 auto; margin: 0; }
+.views img { height: clamp(220px, 34vw, 420px); width: auto; cursor: zoom-in; }
+.views figcaption { margin-top: 10px; color: var(--dim); font-size: 13px; }
+.texts { padding: 88px var(--pad) 24px; }
+.text { display: grid; grid-template-columns: 11rem minmax(0, 46rem); gap: 40px; padding: 36px 0; border-top: 1px solid var(--line); }
+.text-k { color: var(--dim); font-size: 14px; }
+.text h3 { margin: 0; font: 400 clamp(24px, 2.4vw, 32px)/1.25 var(--display); }
+.text .by { margin: 6px 0 20px; color: var(--dim); font-size: 14px; }
+.text p { margin: 0 0 1em; font-size: 16px; line-height: 1.85; }
+.text blockquote { margin: 22px 0; font: italic 400 clamp(19px, 1.8vw, 23px)/1.5 var(--display); color: var(--light); }
+.text details summary { display: inline-block; margin: 4px 0 14px; cursor: pointer; color: var(--light); font-size: 14px; box-shadow: inset 0 -1px 0 var(--bronze); list-style: none; }
+.text details summary::-webkit-details-marker { display: none; }
+.text details[open] summary { display: none; }
+.text .note { margin-top: 8px; color: var(--dim); font-size: 13px; }
+.text .src-one { margin: 18px 0 0; color: var(--dim); font-size: 13px; line-height: 1.6; }
+.texts .text:last-of-type { border-bottom: 1px solid var(--line); }
+.ls-quote { display: grid; justify-content: end; }
+.ls-quote span { display: block; margin-top: 18px; color: var(--dim); font-size: 14px; }
+
+/* Medical Art 안의 특별초대전 · 인터뷰 문답 · 대문 그 밖의 작업 */
+.special { padding: 88px var(--pad) 0; }
+.special-head { max-width: 760px; margin-top: 16px; }
+.special-head h3 { margin: 0; font: 400 clamp(32px, 4vw, 56px)/1.1 var(--display); color: var(--light); }
+.special-head h3 span { font: 400 17px/1 var(--sans); color: var(--dim); margin-left: 10px; }
+.special-head > p { margin: 18px 0 0; font-size: 16px; line-height: 1.8; }
+.special + .views { padding-top: 32px; }
+.qa { display: grid; grid-template-columns: 4.5em minmax(0, 1fr); gap: 16px; margin: 0 0 6px; }
+.qa .who { padding-top: 5px; color: var(--dim); font-size: 13px; }
+.qa.q p { color: var(--dim); }
+.ls-shows .ls-others { margin: 22px 0 0; color: var(--dim); font-size: 14px; }
+.ls-shows .ls-others a { display: inline; padding: 0; border: 0; margin-left: 18px; color: var(--light); box-shadow: inset 0 -1px 0 var(--bronze); }
+
 /* No Brain Child: 인형이 놓인 선반 */
 .shelf { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); gap: 28px 20px; padding: 24px var(--pad) 40px; }
 .shelf figure.work { display: block; padding: 0; border: 0; }
@@ -182,5 +220,11 @@ figcaption.label b { display: block; margin-bottom: 4px; font: 600 15px/1.4 var(
   figure.work::before { inset: 0; }
   figure.work img { max-height: 70vh; }
   .about { grid-template-columns: 1fr; }
+  .text { grid-template-columns: 1fr; gap: 10px; padding: 28px 0; }
+  .views { padding-top: 48px; }
+  .texts { padding-top: 56px; }
+  .special { padding-top: 56px; }
+  .qa { grid-template-columns: 1fr; gap: 2px; }
+  .ls-shows .ls-others a { margin-left: 12px; }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before { animation: none !important; transition: none !important; } }

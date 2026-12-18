@@ -29,7 +29,8 @@ async def home(b):
     check(order == ['hl', 'ls-intro', 'ls-quote', 'ls-works', 'ls-shows'], f'구역 순서 {order}')
     check(await pg.locator('.ls-intro .ls-photo img[src="img/artist-work.jpg"]').count() == 1, '작가 소개 옆에 작업 사진이 없음')
     check(await pg.locator('.ls-w').count() == 6, '대표작 6점 아님')
-    check(await pg.locator('.ls-shows li').count() == 5, '전시 목록 5개 아님')
+    check(await pg.locator('.ls-shows li').count() == 3, '전시 목록이 개인전 3개 아님')
+    check(await pg.locator('.ls-others a').count() == 3, '그 밖의 작업 링크 3개 아님')
     check(not pg.errors, f'콘솔 오류 {pg.errors}')
 
 async def room(b):
@@ -45,6 +46,34 @@ async def room(b):
     check(prevented, '오른쪽 클릭이 막히지 않음')
     await pg.goto(BASE + '/room.html?r=없는방'); await pg.wait_for_timeout(600)
     check(await pg.locator('a.room-link').count() == 5, '없는 전시실 주소에서 목록으로 안내 안 함')
+    check(not pg.errors, f'콘솔 오류 {pg.errors}')
+
+async def texts(b):
+    # 도록 글 전문 · Medical Art 메뉴 · 특별초대전 합치기
+    pg = await page(b); await pg.goto(BASE + '/index.html'); await pg.wait_for_timeout(800)
+    navs = await pg.locator('header.top nav a').all_inner_texts()
+    check(navs[:2] == ['Works', 'Medical Art'], f'메뉴 순서 {navs}')
+    q = await pg.inner_text('.ls-quote')
+    check('몸과 마음은 하나' in q and '[' not in q, f'대문 인용 {q}')
+    await pg.click('header.top nav a:has-text("Medical Art")'); await pg.wait_for_timeout(1200)
+    check(await pg.locator('header.top nav a.on').inner_text() == 'Medical Art', 'Medical Art 메뉴가 켜지지 않음')
+    t = await pg.inner_text('main')
+    for s in ['홍익대학교 현대미술관(HOMA)', '같은 해 특별초대전', '오대산 월정사 금강루', '몸과 정신, 의식과 시간', '뇌화한 마음의 실재를 향하여', '전문 보기', '출처: 『2016']:
+        check(s in t, f'Medical Art에 "{s}" 없음')
+    check(await pg.locator('.special + .views img').count() == 5, '특별초대전 사진 5장 아님')
+    check(await pg.locator('.qa').count() >= 26, '인터뷰 문답이 다 안 들어감')
+    check(await pg.locator('.text .src-one').count() == 3, 'Medical Art 글마다 출처가 없음')
+    for r in ['medical-sculpture', 'medical-art']:
+        await pg.goto(BASE + f'/room.html?r={r}'); await pg.wait_for_timeout(800)
+        cap = await pg.locator('figure.work img[alt="자아의 진실"]').get_attribute('data-cap')
+        check('2007' in cap, f'{r} 자아의 진실 연도 {cap}')
+    await pg.goto(BASE + '/room.html?r=medical-art'); await pg.wait_for_timeout(800)
+    await pg.locator('.text details summary').first.click()
+    check(await pg.locator('.text details[open]').count() == 1, '전문 보기가 안 열림')
+    await pg.goto(BASE + '/room.html?r=no-brain-child'); await pg.wait_for_timeout(800)
+    check('평론 원문을 요약' not in await pg.inner_text('main'), '요약 문구가 남아 있음')
+    await pg.goto(BASE + '/room.html?s=brain-art'); await pg.wait_for_timeout(1500)
+    check('r=medical-art' in pg.url and pg.url.endswith('#brain-art'), f'옛 브레인아트 주소 이동 {pg.url}')
     check(not pg.errors, f'콘솔 오류 {pg.errors}')
 
 async def nbc(b):
@@ -63,7 +92,7 @@ async def about(b):
     check(not pg.errors, f'콘솔 오류 {pg.errors}')
 
 async def mobile(b):
-    for path in ['/index.html', '/room.html?r=medical-art', '/nbc.html', '/about.html']:
+    for path in ['/index.html', '/room.html?r=medical-art', '/room.html?s=brain-art', '/nbc.html', '/about.html']:
         pg = await page(b, 375, 760); await pg.goto(BASE + path); await pg.wait_for_timeout(900)
         sw = await pg.evaluate('document.documentElement.scrollWidth')
         check(sw <= 375, f'{path} 가로 넘침 {sw}')
@@ -77,7 +106,7 @@ async def main():
         async with async_playwright() as p:
             b = await p.chromium.launch()
             only = sys.argv[1:]
-            for t in [home, room, nbc, about, mobile]:
+            for t in [home, room, texts, nbc, about, mobile]:
                 if only and t.__name__ not in only: continue
                 try: await t(b); print('PASS', t.__name__)
                 except Exception as e: fails.append(t.__name__); print('FAIL', t.__name__ + ':', e)
