@@ -6,18 +6,17 @@ const MID = 'https://studiomid.vercel.app/';
 
 function header() {
   const roomSlug = new URLSearchParams(location.search).get('r');
-  const nav = [['index.html#rooms', 'Works', 'home'], ['room.html?r=medical-art', 'Medical Art', 'ma'], ['nbc.html', 'No Brain Child', 'nbc'], ['about.html', 'About', 'about']];
-  const on = (k) => (page === 'room' ? (roomSlug === 'medical-art' ? k === 'ma' : k === 'home') : k === page);
+  const nav = [['about.html', 'About', 'about'], ['room.html?r=medical-art', 'Medical Art', 'medical-art'], ['nbc.html', 'No Brain Child', 'nbc'], ['room.html?r=medical-sculpture', 'Medical Sculpture', 'medical-sculpture']];
+  const on = (k) => (page === 'room' ? k === roomSlug || (k === 'nbc' && roomSlug === 'no-brain-child') : k === page);
   document.body.insertAdjacentHTML('afterbegin', `
     <header class="top">
       <a class="name" href="index.html">Dongsu Jang</a>
-      <nav aria-label="메뉴">${nav.map(([h, t, k]) => `<a href="${h}"${on(k) ? ' class="on"' : ''}>${t}</a>`).join('')}
-        <a href="${INSTAGRAM}" target="_blank" rel="noopener">Instagram</a></nav>
+      <nav aria-label="메뉴">${nav.map(([h, t, k]) => `<a href="${h}"${on(k) ? ' class="on"' : ''}>${t}</a>`).join('')}</nav>
     </header>`);
   document.body.insertAdjacentHTML('beforeend', `
     <footer class="foot">
       <span>© 장동수 Dongsu Jang. 모든 작품 이미지의 저작권은 작가에게 있습니다.</span>
-      <a href="${MID}" target="_blank" rel="noopener">메디컬 일러스트 작업은 studioMID</a>
+      <span class="foot-links"><a href="${INSTAGRAM}" target="_blank" rel="noopener">Instagram</a><a href="${MID}" target="_blank" rel="noopener">메디컬 일러스트 작업은 studioMID</a></span>
     </footer>`);
 }
 

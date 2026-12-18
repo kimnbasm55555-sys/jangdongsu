@@ -189,6 +189,7 @@ figcaption.label b { display: block; margin-bottom: 4px; font: 600 15px/1.4 var(
 /* 발 */
 .foot { display: flex; justify-content: space-between; gap: 24px; flex-wrap: wrap; padding: 28px var(--pad) 40px; border-top: 1px solid var(--line); color: var(--dim); font-size: 13px; }
 .foot a:hover { color: var(--light); }
+.foot-links { display: flex; gap: 24px; flex-wrap: wrap; }
 
 /* 크게 보기 */
 .lightbox { position: fixed; inset: 0; z-index: 50; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 24px;
@@ -198,7 +199,7 @@ figcaption.label b { display: block; margin-bottom: 4px; font: 600 15px/1.4 var(
 
 @media (max-width: 860px) {
   .top { flex-direction: column; align-items: flex-start; gap: 10px; padding: 14px var(--pad); }
-  .top nav { gap: 20px; flex-wrap: wrap; }
+  .top nav { gap: 6px 14px; flex-wrap: wrap; font-size: 13px; }
   .hl { height: auto; min-height: 0; aspect-ratio: auto; padding-top: calc(56vh + 40px); }
   .hl canvas { height: calc(56vh + 40px); bottom: auto; }
   .hl-who { position: relative; left: 0; bottom: 0; max-width: none; padding: 0 var(--pad); }

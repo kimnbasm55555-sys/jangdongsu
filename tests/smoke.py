@@ -52,7 +52,8 @@ async def texts(b):
     # 도록 글 전문 · Medical Art 메뉴 · 특별초대전 합치기
     pg = await page(b); await pg.goto(BASE + '/index.html'); await pg.wait_for_timeout(800)
     navs = await pg.locator('header.top nav a').all_inner_texts()
-    check(navs[:2] == ['Works', 'Medical Art'], f'메뉴 순서 {navs}')
+    check(navs == ['About', 'Medical Art', 'No Brain Child', 'Medical Sculpture'], f'메뉴 순서 {navs}')
+    check(await pg.locator('footer.foot a:has-text("Instagram")').count() == 1, '하단에 Instagram 없음')
     q = await pg.inner_text('.ls-quote')
     check('몸과 마음은 하나' in q and '[' not in q, f'대문 인용 {q}')
     await pg.click('header.top nav a:has-text("Medical Art")'); await pg.wait_for_timeout(1200)
@@ -70,6 +71,8 @@ async def texts(b):
     await pg.goto(BASE + '/room.html?r=medical-art'); await pg.wait_for_timeout(800)
     await pg.locator('.text details summary').first.click()
     check(await pg.locator('.text details[open]').count() == 1, '전문 보기가 안 열림')
+    await pg.goto(BASE + '/room.html?r=medical-sculpture'); await pg.wait_for_timeout(800)
+    check(await pg.locator('header.top nav a.on').inner_text() == 'Medical Sculpture', 'Medical Sculpture 메뉴가 켜지지 않음')
     await pg.goto(BASE + '/room.html?r=no-brain-child'); await pg.wait_for_timeout(800)
     check('평론 원문을 요약' not in await pg.inner_text('main'), '요약 문구가 남아 있음')
     await pg.goto(BASE + '/room.html?s=brain-art'); await pg.wait_for_timeout(1500)
