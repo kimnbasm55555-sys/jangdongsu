@@ -100,6 +100,15 @@ async def gallery(b):
     check(await pg.locator('.lightbox').count() == 0, '닫기 단추로 안 닫힘')
     check(not pg.errors, f'콘솔 오류 {pg.errors}')
 
+async def film(b):
+    pg = await page(b); await pg.goto(BASE + '/about.html'); await pg.wait_for_timeout(1000)
+    check(await pg.locator('.film-play').count() == 1, 'About에 영상이 없음')
+    check('CJ ENM 인사이트 TV' in await pg.inner_text('.film'), '영상 정보가 없음')
+    check(await pg.locator('.film iframe').count() == 0, '처음부터 유튜브를 불러옴')
+    await pg.click('.film-play'); await pg.wait_for_timeout(300)
+    src = await pg.locator('.film iframe').get_attribute('src')
+    check('youtube-nocookie.com/embed/PHn5CRAnVCA' in src, f'영상 주소 {src}')
+
 async def nbc(b):
     pg = await page(b); await pg.goto(BASE + '/nbc.html'); await pg.wait_for_timeout(1200)
     check(await pg.locator('figure.work').count() == 11, '무뇌아이 인형 사진 수')
@@ -130,7 +139,7 @@ async def main():
         async with async_playwright() as p:
             b = await p.chromium.launch()
             only = sys.argv[1:]
-            for t in [home, room, texts, gallery, nbc, about, mobile]:
+            for t in [home, room, texts, gallery, film, nbc, about, mobile]:
                 if only and t.__name__ not in only: continue
                 try: await t(b); print('PASS', t.__name__)
                 except Exception as e: fails.append(t.__name__); print('FAIL', t.__name__ + ':', e)

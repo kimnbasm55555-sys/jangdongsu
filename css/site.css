@@ -158,6 +158,18 @@ figcaption.label b { display: block; margin-bottom: 4px; font: 600 15px/1.4 var(
 .ls-shows .ls-others { margin: 22px 0 0; color: var(--dim); font-size: 14px; }
 .ls-shows .ls-others a { display: inline; padding: 0; border: 0; margin-left: 18px; color: var(--light); box-shadow: inset 0 -1px 0 var(--bronze); }
 
+/* 영상 (About) */
+.film { padding: 32px var(--pad) 96px; }
+.film-box { position: relative; max-width: 1080px; margin-top: 16px; aspect-ratio: 16 / 9; background: #000; }
+.film-box iframe, .film-play { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.film-play { padding: 0; background: #000; cursor: pointer; }
+.film-play img { width: 100%; height: 100%; object-fit: cover; opacity: .82; transition: opacity .3s; }
+.film-play:hover img { opacity: 1; }
+.film-btn { position: absolute; left: 50%; top: 50%; width: 78px; height: 78px; margin: -39px 0 0 -39px; border: 1px solid rgba(236, 231, 222, .8); border-radius: 50%; }
+.film-btn::after { content: ""; position: absolute; left: 31px; top: 25px; border-style: solid; border-width: 14px 0 14px 22px; border-color: transparent transparent transparent var(--light); }
+.film-t { margin: 18px 0 4px; font: 400 clamp(20px, 2vw, 26px)/1.3 var(--display); color: var(--light); }
+.film-m { margin: 0; color: var(--dim); font-size: 14px; }
+
 /* No Brain Child: 인형이 놓인 선반 */
 .shelf { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); gap: 28px 20px; padding: 24px var(--pad) 40px; }
 .shelf figure.work { display: block; padding: 0; border: 0; }

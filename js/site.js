@@ -149,6 +149,29 @@ const special = (sp, show) => sp ? `
   </section>
   ${show ? viewStrip(show.photos.map((p) => ({ img: p.img, cap: p.cap }))).replace('<h2 class="sec">전시 장면 · 세부</h2>', '') : ''}` : '';
 
+// 영상: 처음엔 표지 그림만, 누르면 유튜브 재생 (페이지가 무거워지지 않게)
+const film = (v) => `
+  <section class="film">
+    <h2 class="sec">영상</h2>
+    <div class="film-box">
+      <button class="film-play" type="button" data-yt="${esc(v.id)}" aria-label="${esc(v.title)} 재생">
+        <img src="https://i.ytimg.com/vi/${esc(v.id)}/maxresdefault.jpg" alt="" loading="lazy"><span class="film-btn" aria-hidden="true"></span>
+      </button>
+    </div>
+    <p class="film-t">${esc(v.title)}</p>
+    <p class="film-m">${v.meta.map(esc).join(' · ')}</p>
+  </section>`;
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('.film-play');
+  if (!b) return;
+  const f = document.createElement('iframe');
+  f.src = `https://www.youtube-nocookie.com/embed/${b.dataset.yt}?autoplay=1&rel=0`;
+  f.title = b.getAttribute('aria-label');
+  f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+  f.allowFullscreen = true;
+  b.replaceWith(f);
+});
+
 const roomList = (rooms) => `
   <section class="rooms" id="rooms">
     <h2>전시실</h2>
@@ -306,7 +329,8 @@ const views = {
               ${e.photos ? `<span class="photos">${e.photos.map((p) => `<img src="${esc(p.img)}" alt="${esc(p.cap)}" data-cap="${esc(p.cap)}" loading="lazy">`).join('')}</span>` : ''}</span>
             </li>`).join('')}</ol>
         </div>
-      </section>`;
+      </section>
+      ${(d.texts.videos || []).map(film).join('')}`;
   },
 };
 
