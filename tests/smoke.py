@@ -79,6 +79,27 @@ async def texts(b):
     check('r=medical-art' in pg.url and pg.url.endswith('#brain-art'), f'옛 브레인아트 주소 이동 {pg.url}')
     check(not pg.errors, f'콘솔 오류 {pg.errors}')
 
+async def gallery(b):
+    # 사진이 여러 장이면 크게 보기에서 차례로 넘겨 봄
+    pg = await page(b); await pg.goto(BASE + '/about.html'); await pg.wait_for_timeout(1000)
+    row = pg.locator('.photos').filter(has=pg.locator('img[src="img/ba_01.jpg"]'))
+    n = await row.locator('img').count()
+    await row.locator('img').first.click(); await pg.wait_for_timeout(300)
+    check(await pg.locator('.lb-count').inner_text() == f'1 / {n}', '사진 번호가 1부터 안 나옴')
+    await pg.click('.lb-next'); await pg.wait_for_timeout(200)
+    check(await pg.locator('.lb-count').inner_text() == f'2 / {n}', '다음 사진으로 안 넘어감')
+    check('ba_02' in await pg.locator('.lightbox img').get_attribute('src'), '두 번째 사진이 아님')
+    await pg.keyboard.press('ArrowLeft'); await pg.keyboard.press('ArrowLeft'); await pg.wait_for_timeout(200)
+    check(await pg.locator('.lb-count').inner_text() == f'{n} / {n}', '처음에서 이전을 누르면 마지막으로 가야 함')
+    await pg.keyboard.press('Escape')
+    check(await pg.locator('.lightbox').count() == 0, 'Esc로 안 닫힘')
+    await pg.goto(BASE + '/room.html?r=medical-art'); await pg.wait_for_timeout(1000)
+    await pg.locator('figure.work img').nth(2).click(); await pg.wait_for_timeout(200)
+    check(await pg.locator('.lb-count').inner_text() == '3 / 10', '작품 벽에서 차례 번호 틀림')
+    await pg.click('.lb-close')
+    check(await pg.locator('.lightbox').count() == 0, '닫기 단추로 안 닫힘')
+    check(not pg.errors, f'콘솔 오류 {pg.errors}')
+
 async def nbc(b):
     pg = await page(b); await pg.goto(BASE + '/nbc.html'); await pg.wait_for_timeout(1200)
     check(await pg.locator('figure.work').count() == 11, '무뇌아이 인형 사진 수')
@@ -109,7 +130,7 @@ async def main():
         async with async_playwright() as p:
             b = await p.chromium.launch()
             only = sys.argv[1:]
-            for t in [home, room, texts, nbc, about, mobile]:
+            for t in [home, room, texts, gallery, nbc, about, mobile]:
                 if only and t.__name__ not in only: continue
                 try: await t(b); print('PASS', t.__name__)
                 except Exception as e: fails.append(t.__name__); print('FAIL', t.__name__ + ':', e)

@@ -29,19 +29,55 @@ function protect() {
   document.addEventListener('dragstart', (e) => { if (e.target.closest('img')) e.preventDefault(); });
 }
 function zoom() {
+  const PICS = 'figure.work img, .photos img, .views img';
   document.addEventListener('click', (e) => {
-    const img = e.target.closest('figure.work img, .photos img, .views img');
+    const img = e.target.closest(PICS);
     if (!img) return;
+    // 같은 줄(전시 사진 줄·작품 벽·선반)에 있는 사진을 차례로 넘겨 봄
+    const group = img.closest('.photos, .views-row, .wall, .shelf') || img.parentElement;
+    const list = [...group.querySelectorAll(PICS)];
+    let i = list.indexOf(img);
     const box = document.createElement('div');
     box.className = 'lightbox';
     box.setAttribute('role', 'dialog');
     box.setAttribute('aria-label', '사진 크게 보기');
-    box.innerHTML = `<img src="${esc(img.currentSrc || img.src)}" alt="${esc(img.alt)}"><p>${esc(img.dataset.cap || img.alt)}</p>`;
+    const many = list.length > 1;
+    box.innerHTML = `
+      <button class="lb-close" type="button" aria-label="닫기">×</button>
+      ${many ? '<button class="lb-prev" type="button" aria-label="이전 사진">‹</button><button class="lb-next" type="button" aria-label="다음 사진">›</button>' : ''}
+      <img alt=""><p class="lb-cap"></p>${many ? '<span class="lb-count"></span>' : ''}`;
+    const big = box.querySelector('img'), cap = box.querySelector('.lb-cap'), count = box.querySelector('.lb-count');
+    const src = (el) => el.currentSrc || el.src;
+    const show = (n) => {
+      i = (n + list.length) % list.length;
+      const el = list[i];
+      big.classList.remove('in'); void big.offsetWidth;
+      big.src = src(el); big.alt = el.alt; big.classList.add('in');
+      cap.textContent = el.dataset.cap || el.alt;
+      if (count) count.textContent = `${i + 1} / ${list.length}`;
+      if (many) [i + 1, i - 1].forEach((k) => { new Image().src = src(list[(k + list.length) % list.length]); });
+    };
     const close = () => { box.remove(); document.removeEventListener('keydown', onKey); };
-    const onKey = (k) => { if (k.key === 'Escape') close(); };
-    box.addEventListener('click', close);
+    const onKey = (k) => {
+      if (k.key === 'Escape') close();
+      else if (many && k.key === 'ArrowRight') show(i + 1);
+      else if (many && k.key === 'ArrowLeft') show(i - 1);
+    };
+    box.addEventListener('click', (ev) => {
+      if (ev.target.closest('.lb-next') || (many && ev.target === big)) show(i + 1);
+      else if (ev.target.closest('.lb-prev')) show(i - 1);
+      else close();
+    });
+    let x0 = null;  // 휴대폰: 옆으로 밀어서 넘기기
+    box.addEventListener('touchstart', (t) => { x0 = t.touches[0].clientX; }, { passive: true });
+    box.addEventListener('touchend', (t) => {
+      if (x0 === null || !many) return;
+      const dx = t.changedTouches[0].clientX - x0; x0 = null;
+      if (Math.abs(dx) > 40) show(dx < 0 ? i + 1 : i - 1);
+    });
     document.addEventListener('keydown', onKey);
     document.body.append(box);
+    show(i);
   });
 }
 
